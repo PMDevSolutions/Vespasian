@@ -54,11 +54,11 @@
   },
   "devDependencies": {
     "@clack/prompts": "^1.9.0",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@lhci/cli": "^0.16.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.16.1",
     "pixelmatch": "^8.0.0",
-    "playwright": "1.65.0",
+    "playwright": "1.65.1",
     "pngjs": "^7.0.0"
   },
   "pnpm": {
