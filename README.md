@@ -8,6 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Patreon](https://img.shields.io/badge/Patreon-Support-orange?logo=patreon)](https://www.patreon.com/PaulMakesThings?utm_source=github)
 
+Claude writes this code. What goes wrong, and how it gets caught, is on my [Patreon](https://www.patreon.com/PaulMakesThings?utm_source=github), free to read.
+
 **Claude Code-integrated Wix site builder — design in (Figma · Canva · InDesign), live Wix site out.**
 
 Vespasian converts a design — a Figma URL, a Canva HTML/CSS export, or an InDesign document — into a live **Wix Studio** site. It extracts design tokens with full provenance, compiles a serializable **BuildPlan**, and applies it to a real Wix site: official Wix REST APIs first, the Wix CLI/Git integration for custom CSS and code, and Playwright-driven editor automation only where no API exists. Vespasian is a fork of [Flavian](https://github.com/PMDevSolutions/Flavian) (the same pipeline targeting WordPress), sharing its design-ingestion front end unchanged.
