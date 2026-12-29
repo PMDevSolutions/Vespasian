@@ -21,6 +21,25 @@ updates:
       minor-and-patch:
         update-types: ["minor", "patch"]
     open-pull-requests-limit: 10
+    ignore:
+      # Held on purpose, each for a reason that was checked on npm on 2026-12-29.
+      # The list of holds and when to lift them is in issue #26.
+      #
+      # eslint-plugin-react 7.37.5, the latest, supports ESLint up to 9. With
+      # ESLint 10, `pnpm --filter @vespasian/gui lint` crashes in the rule
+      # react/display-name (seen on #38).
+      - dependency-name: "eslint"
+        versions: [">=10"]
+      # typescript-eslint 8.79.0, the latest, supports TypeScript below 6.1 and
+      # refuses to load with 7.0 (seen on #36). Upstream:
+      # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+      - dependency-name: "typescript"
+        versions: [">=6.1"]
+      # The types follow the Node version the code runs on: `engines.node`
+      # starts at 22.13 and the GUI jobs run on Node 22. Raise them by hand,
+      # together with the runtime (#50 proposed the types for Node 26).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
