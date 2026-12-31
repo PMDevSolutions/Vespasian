@@ -1,0 +1,24 @@
+# Owners of the test gate: the CI workflows, the scripts and configs that decide
+# which tests and checks run, and the wrapper every Node test suite goes through.
+# With "Require review from Code Owners" on for main, a pull request from anyone
+# else that changes one of these needs the owner's review, so one pull request
+# cannot weaken a test and the gate that runs it (issue #51). Application code
+# and the test files themselves are not listed.
+
+# CI workflows, the Dependabot config and this file
+/.github/ @PAMulligan
+
+# The package scripts CI calls
+/package.json @PAMulligan
+/packages/*/package.json @PAMulligan
+
+# The test-runner wrapper and its tests, and the scripts CI runs directly
+/scripts/run-node-tests.mjs @PAMulligan
+/tests/scripts/ @PAMulligan
+/scripts/validate-agent-configs.sh @PAMulligan
+/scripts/validate-agent-configs-ci.sh @PAMulligan
+/scripts/shared/plan-lint.sh @PAMulligan
+
+# Commit and Lighthouse gates
+/.commitlintrc.json @PAMulligan
+/lighthouserc.json @PAMulligan

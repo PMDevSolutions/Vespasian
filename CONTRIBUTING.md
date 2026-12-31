@@ -120,7 +120,7 @@ rules, and overrides (e.g. the `Release-As:` footer).
 - **Every operation honors `VESPASIAN_DRY_RUN=1`** — new transports and scripts must support the dry-run recorders; no test may make a real network call
 - **Never log or commit credentials** — `.env`, `.vespasian/` (session state, checkpoints) are gitignored by design
 - **API before editor automation** — if an official Wix API covers an operation, use it; editor automation is the consent-gated fallback (see [docs/wix/API-COVERAGE.md](docs/wix/API-COVERAGE.md))
-- Tests: `node --test` (`*.test.mjs`) for JS, [bats](https://github.com/bats-core/bats-core) for shell
+- Tests: `node --test` (`*.test.mjs`) for JS, [bats](https://github.com/bats-core/bats-core) for shell. Package scripts call `scripts/run-node-tests.mjs "<glob>"`, which fails when the glob matches no file; a bare `node --test <glob>` would pass with zero tests
 
 > **Windows users:** the repo pins LF line endings via
 > [`.gitattributes`](.gitattributes) so shell scripts and Node tooling behave the

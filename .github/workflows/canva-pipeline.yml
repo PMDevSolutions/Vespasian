@@ -36,6 +36,14 @@ jobs:
               - 'tests/fixtures/canva/**'
               - 'tests/canva-e2e/**'
               - 'packages/wix-driver/**'
+              - 'packages/pipeline/**'
+              - 'bin/vespasian.mjs'
+              # A dependency bump changes what these tests run against, so the
+              # lockfile and the root manifest count as changes to them (#51).
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'package.json'
+              - 'scripts/run-node-tests.mjs'
               - '.github/workflows/canva-pipeline.yml'
 
   e2e:
