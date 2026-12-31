@@ -101,12 +101,13 @@ vespasian qa                                            # published-site screens
 ```bash
 pnpm test:pipeline                  # packages/pipeline (node --test)
 pnpm test:init                      # setup wizard tests (node --test)
-node --test tests/**/*.test.mjs     # any JS suite directly
+pnpm test:scripts                   # the test-runner wrapper's own tests
+node scripts/run-node-tests.mjs "tests/**/*.test.mjs"   # any JS suite directly
 git submodule update --init         # once: fetch the vendored bats libraries
 ./tests/libs/bats-core/bin/bats tests/unit/   # shell tests
 ```
 
-Conventions: `node --test` (`*.test.mjs`) for JS, bats for shell. Never leave a test failing. No real network calls in any test — dry-run transports only.
+Conventions: `node --test` (`*.test.mjs`) for JS, bats for shell. Run JS suites through `scripts/run-node-tests.mjs`, never a bare `node --test <glob>`: a glob that matches nothing makes `node --test` print `tests 0` and exit 0, and the wrapper fails instead. Never leave a test failing. No real network calls in any test — dry-run transports only.
 
 ### Script table
 

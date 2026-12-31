@@ -39,6 +39,12 @@ jobs:
               - 'tests/fixtures/plans/**'
               - 'tests/fixtures/canva/**'
               - 'tests/canva-e2e/**'
+              # A dependency bump changes what these tests run against, so the
+              # lockfile and the root manifest count as changes to them (#51).
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'package.json'
+              - 'scripts/run-node-tests.mjs'
               - '.github/workflows/site-validation.yml'
 
   validate:

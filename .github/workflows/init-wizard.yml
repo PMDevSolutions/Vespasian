@@ -11,6 +11,7 @@ on:
       - '.claude/templates/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'scripts/run-node-tests.mjs'
       - '.github/workflows/init-wizard.yml'
   pull_request:
     paths:
@@ -22,6 +23,7 @@ on:
       - '.claude/templates/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - 'scripts/run-node-tests.mjs'
       - '.github/workflows/init-wizard.yml'
 
 jobs:

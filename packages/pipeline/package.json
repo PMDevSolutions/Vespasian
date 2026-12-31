@@ -16,7 +16,7 @@
     "vespasian-map-tokens": "./bin/map-tokens.mjs"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node ../../scripts/run-node-tests.mjs \"tests/**/*.test.mjs\"",
     "stage-assets": "node bin/stage-assets.mjs"
   },
   "dependencies": {
